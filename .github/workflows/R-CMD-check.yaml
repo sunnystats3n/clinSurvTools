@@ -16,17 +16,17 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          # macos-latest now points at GitHub's ARM64 image, which has been
-          # capacity-constrained: jobs get stuck unacquired and GitHub
-          # cancels them outright ("job was not acquired by Runner... even
-          # after multiple attempts") -- a cancelled job ignores
-          # continue-on-error, so there's no way to make that failure mode
-          # non-blocking from the job side. Pin to macos-13 (Intel) instead,
-          # a separate, far less congested runner pool, which actually
-          # avoids the problem rather than papering over it. This package
-          # has no compiled code, so Intel vs. ARM makes no difference to
-          # what's being tested.
-          - { os: macos-13, r: 'release' }
+          # macOS is intentionally not in this matrix: both macos-latest
+          # (ARM64) and macos-13 (Intel) have been seen getting stuck
+          # queued for 1h+ waiting for a runner that never gets acquired,
+          # on separate occasions -- a GitHub-side capacity issue, not
+          # anything this package does differently there. A job stuck that
+          # way is eventually cancelled, which (unlike a failed step)
+          # ignores continue-on-error and always flips the whole workflow
+          # red, so there's no way to keep macOS in the matrix as a
+          # non-blocking leg. This package has no compiled code, so
+          # Windows + three Ubuntu/R-version combinations already give
+          # solid cross-platform coverage.
           - { os: windows-latest, r: 'release' }
           - { os: ubuntu-latest, r: 'devel', http-user-agent: 'release' }
           - { os: ubuntu-latest, r: 'release' }
