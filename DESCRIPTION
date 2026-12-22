@@ -2,7 +2,7 @@ Package: clinSurvTools
 Type: Package
 Title: Reporting Tools for Survival and Clinical Outcomes Analysis
 Version: 0.1.0
-Authors@R: person(given = "Ogbonnaya", family = "Ezichi",
+Authors@R: person(given = "Ogbonnaya Nzie", family = "Ezichi",
     role = c("aut", "cre"), email = "sunnystats3n@gmail.com")
 Description: Reporting-oriented tools for time-to-event analysis in
     clinical and health-outcomes studies, built on top of the 'survival'
