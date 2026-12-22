@@ -1,0 +1,38 @@
+Package: clinSurvTools
+Type: Package
+Title: Reporting Tools for Survival and Clinical Outcomes Analysis
+Version: 0.1.0
+Authors@R: person(given = "Ogbonnaya", family = "Ezichi",
+    role = c("aut", "cre"), email = "sunnystats3n@gmail.com")
+Description: Reporting-oriented tools for time-to-event analysis in
+    clinical and health-outcomes studies, built on top of the 'survival'
+    package. Provides restricted mean survival time (RMST) estimation and
+    between-group comparison ('rmst_single', 'rmst_diff') with the
+    Greenwood-type variance estimator of Uno et al. (2014)
+    <doi:10.1200/JCO.2014.55.2208>, which remains interpretable when the
+    proportional-hazards assumption fails (e.g. crossing Kaplan-Meier
+    curves); Kaplan-Meier plots with a number-at-risk table
+    ('plot_km_risktable'), the standard figure format in clinical study
+    reports; a tidy hazard-ratio table from one or more Cox models
+    ('cox_table'); and landmark analysis ('landmark_survfit') to avoid
+    immortal-time bias when a grouping variable is only knowable after
+    some initial follow-up period.
+License: MIT + file LICENSE
+URL: https://github.com/sunnystats3n/clinSurvTools
+BugReports: https://github.com/sunnystats3n/clinSurvTools/issues
+Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
+Imports:
+    survival,
+    stats,
+    graphics,
+    grDevices
+Suggests:
+    testthat (>= 3.0.0),
+    survRM2,
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.2
