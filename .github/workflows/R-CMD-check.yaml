@@ -9,7 +9,6 @@ name: R-CMD-check
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
-    continue-on-error: ${{ matrix.config.allow_failure || false }}
 
     name: ${{ matrix.config.os }} (R ${{ matrix.config.r }})
 
@@ -17,13 +16,17 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          # macos-latest is currently affected by a well-documented GitHub
-          # Actions capacity shortage for macOS runners ("job was not
-          # acquired by Runner... even after multiple attempts"), unrelated
-          # to this package (which has no compiled code, so macOS has no
-          # real way to fail differently from Linux/Windows here). Don't let
-          # that runner-queue flakiness flip the whole workflow/badge red.
-          - { os: macos-latest, r: 'release', allow_failure: true }
+          # macos-latest now points at GitHub's ARM64 image, which has been
+          # capacity-constrained: jobs get stuck unacquired and GitHub
+          # cancels them outright ("job was not acquired by Runner... even
+          # after multiple attempts") -- a cancelled job ignores
+          # continue-on-error, so there's no way to make that failure mode
+          # non-blocking from the job side. Pin to macos-13 (Intel) instead,
+          # a separate, far less congested runner pool, which actually
+          # avoids the problem rather than papering over it. This package
+          # has no compiled code, so Intel vs. ARM makes no difference to
+          # what's being tested.
+          - { os: macos-13, r: 'release' }
           - { os: windows-latest, r: 'release' }
           - { os: ubuntu-latest, r: 'devel', http-user-agent: 'release' }
           - { os: ubuntu-latest, r: 'release' }
