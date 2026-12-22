@@ -6,11 +6,11 @@ Reporting-oriented tools for time-to-event analysis in **clinical and health-out
 
 ## What it provides
 
-- **`rmst_single()` / `rmst_diff()`** — restricted mean survival time (RMST): the area under the Kaplan-Meier curve up to a chosen horizon `tau`, and the between-group difference/ratio with Wald confidence intervals and p-values. RMST stays interpretable when the proportional-hazards assumption doesn't hold (crossing survival curves, delayed treatment effects — both common in modern oncology trials), unlike a single hazard ratio. Uses the Greenwood-type variance estimator of Uno et al. (2014, *J Clin Oncol*) and is cross-validated in the test suite against the independently implemented reference package [`survRM2`](https://CRAN.R-project.org/package=survRM2) (Uno 2022) — see [Validation](#validation) below.
+- **`rmst_single()` / `rmst_diff()`** — restricted mean survival time (RMST): the area under the Kaplan-Meier curve up to a chosen horizon `tau`, and the between-group difference/ratio with Wald confidence intervals and p-values. RMST stays interpretable when the proportional-hazards assumption doesn't hold (crossing survival curves, delayed treatment effects —both common in modern oncology trials), unlike a single hazard ratio. Uses the Greenwood-type variance estimator of Uno et al. (2014, *J Clin Oncol*) and is cross-validated in the test suite against the independently implemented reference package [`survRM2`](https://CRAN.R-project.org/package=survRM2) (Uno 2022) — see [Validation](#validation) below.
 - **`plot_km_risktable()` / `risk_table()`** — Kaplan-Meier plot with a number-at-risk table beneath the x-axis, the standard figure format in clinical study reports.
 - **`cox_table()`** — tidy hazard-ratio table (HR, 95% CI, p-value) from one or more `coxph` fits, stacked for an unadjusted-vs-adjusted comparison.
 - **`landmark_survfit()`** — landmark analysis: restrict to subjects still under observation at a fixed landmark time, re-origin time there, and refit — the standard way to avoid immortal-time bias when a grouping variable (e.g. treatment response) is only knowable after some follow-up has elapsed.
-- **`plot.rmst_diff()`** — visualizes an RMST comparison as two Kaplan-Meier curves with the compared area shaded.
+- **` plot.rmst_diff()`** — visualizes an RMST comparison as two Kaplan-Meier curves with the compared area shaded.
 
 ## Installation
 
