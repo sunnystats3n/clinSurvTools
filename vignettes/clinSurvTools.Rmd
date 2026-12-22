@@ -1,0 +1,105 @@
+---
+title: "Introduction to clinSurvTools"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to clinSurvTools}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 5
+)
+```
+
+```{r setup}
+library(clinSurvTools)
+library(survival)
+```
+
+## Data
+
+This vignette uses `survival::colon`, from a randomized trial of adjuvant
+chemotherapy (observation, levamisole, or levamisole + 5-FU) after surgery
+for Stage B/C colon cancer (Moertel et al. 1990, *NEJM*). Each patient has
+two rows (recurrence and death); we keep the death-outcome rows only.
+
+```{r}
+colon_d <- colon[colon$etype == 2, ]
+nrow(colon_d)
+table(colon_d$rx)
+```
+
+## Kaplan-Meier plot with a number-at-risk table
+
+Clinical study reports almost always show survival curves with the number
+of patients still under follow-up printed beneath the x-axis at regular
+intervals -- it's easy to over-read a curve's right-hand tail without it,
+since only a handful of patients may still be contributing information
+there. `plot_km_risktable()` draws both panels aligned on one time axis.
+
+```{r, fig.alt = "Kaplan-Meier survival curves for the three colon cancer treatment arms (Observation, Levamisole, Levamisole+5-FU), with a number-at-risk table below the x-axis showing the count of patients still under follow-up at 500-day intervals."}
+plot_km_risktable(colon_d$time, colon_d$status, colon_d$rx)
+```
+
+## Restricted mean survival time (RMST)
+
+The hazard ratio from a Cox model summarizes a treatment effect under the
+proportional-hazards assumption. When that assumption doesn't hold --
+curves that cross, or a delayed treatment effect, both common in modern
+oncology trials -- a single hazard ratio can be misleading or
+uninterpretable. RMST sidesteps this: it's just the area under the KM
+curve up to a chosen horizon `tau`, interpretable on its own as "average
+event-free time within `tau`," no proportional-hazards assumption needed
+(Uno et al. 2014, *J Clin Oncol*).
+
+```{r}
+colon2 <- colon_d[colon_d$rx %in% c("Obs", "Lev+5FU"), ]
+colon2$rx <- droplevels(factor(colon2$rx))
+
+rd <- rmst_diff(colon2$time, colon2$status, colon2$rx, tau = 2500, ref = "Obs")
+rd
+```
+
+```{r, fig.alt = "Kaplan-Meier curves for the Observation and Levamisole+5-FU arms, each with the area under the curve up to tau=2500 days shaded, visualizing the restricted mean survival time being compared."}
+plot(rd)
+```
+
+`rmst_single()` and `rmst_diff()` use the Greenwood-type variance estimator
+from Uno et al. (2014); `tests/testthat/test-rmst.R` checks the point
+estimate, standard error, and the between-arm difference/ratio against the
+independently-implemented reference package
+[survRM2](https://CRAN.R-project.org/package=survRM2) (Uno 2022) on this
+same dataset, to six decimal places.
+
+## Tidy Cox hazard-ratio tables
+
+`cox_table()` turns one or more `coxph` fits into a plain data frame
+formatted for a report, and stacks multiple models for an
+unadjusted-vs-adjusted comparison.
+
+```{r}
+fit_unadj <- coxph(Surv(time, status) ~ rx, data = colon_d)
+fit_adj <- coxph(Surv(time, status) ~ rx + age + sex + nodes, data = colon_d)
+
+cox_table(list(Unadjusted = fit_unadj, Adjusted = fit_adj))
+```
+
+## Landmark analysis
+
+A grouping variable that's only knowable partway through follow-up (e.g.
+tumour response assessed at a fixed time after treatment starts) can't be
+compared from time zero without introducing immortal-time bias: patients
+have to survive long enough to be classified at all. `landmark_survfit()`
+restricts to patients who were still under observation at the landmark,
+and re-origins time there.
+
+```{r}
+lm <- landmark_survfit(colon_d$time, colon_d$status, colon_d$rx, landmark = 365)
+lm$n_excluded  # patients who didn't reach day 365
+lm$fit
+```
