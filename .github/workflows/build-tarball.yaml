@@ -10,6 +10,11 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # CRAN's own incoming checks (e.g. win-builder) run the DESCRIPTION
+      # spell-check via aspell; the default r-lib/actions runner doesn't have
+      # aspell installed, so --as-cran alone silently skips that sub-check.
+      # Force it on here so this workflow actually reproduces what CRAN sees.
+      _R_CHECK_CRAN_INCOMING_USE_ASPELL_: "TRUE"
 
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +22,9 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@v2
 
       - uses: r-lib/actions/setup-tinytex@v2
+
+      - name: Install aspell
+        run: sudo apt-get update && sudo apt-get install -y aspell aspell-en
 
       - uses: r-lib/actions/setup-r@v2
         with:
