@@ -3,6 +3,8 @@
 S3method(plot,rmst_diff)
 S3method(print,rmst)
 S3method(print,rmst_diff)
+export(plot_km_risktable)
+export(risk_table)
 export(rmst_diff)
 export(rmst_single)
 importFrom(graphics,plot)
