@@ -8,5 +8,6 @@ bibentry(
   ),
   year = "2026",
   note = paste("R package version", meta$Version),
+  doi = "10.5281/zenodo.25582560",
   url = "https://github.com/sunnystats3n/clinSurvTools"
 )

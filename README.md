@@ -63,8 +63,10 @@ citation("clinSurvTools")
 ```
 Ezichi ON (2026). clinSurvTools: Reporting Tools for Survival and Clinical
 Outcomes Analysis. R package version 0.1.0,
-<https://github.com/sunnystats3n/clinSurvTools>.
+https://doi.org/10.5281/zenodo.25582560
 ```
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25582560.svg)](https://doi.org/10.5281/zenodo.25582560)
 
 A machine-readable [`CITATION.cff`](CITATION.cff) is also provided, which GitHub surfaces under **Cite this repository** in the sidebar.
 
