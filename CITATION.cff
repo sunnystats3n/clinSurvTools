@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use clinSurvTools in your research, please cite the software version used."
+type: software
+title: "clinSurvTools: Reporting Tools for Survival and Clinical Outcomes Analysis"
+authors:
+  - family-names: Ezichi
+    given-names: "Ogbonnaya Nzie"
+version: "0.1.0"
+repository-code: "https://github.com/sunnystats3n/clinSurvTools"
+license: MIT
+abstract: >-
+  Reporting-oriented tools for time-to-event analysis in clinical and
+  health-outcomes studies, built on the 'survival' package. Provides
+  restricted mean survival time ('RMST') estimation and between-group
+  comparison with the Greenwood-type variance estimator of Uno et al.
+  (2014), Kaplan-Meier plots with a number-at-risk table, a tidy
+  hazard-ratio table from one or more Cox models, and landmark analysis
+  to avoid immortal-time bias.
+keywords:
+  - survival analysis
+  - restricted mean survival time
+  - clinical outcomes
+  - biostatistics
+  - R

@@ -1,0 +1,12 @@
+# Update the year when preparing a new release.
+bibentry(
+  bibtype = "Manual",
+  title = "{clinSurvTools}: Reporting Tools for Survival and Clinical Outcomes Analysis",
+  author = person(
+    given = c("Ogbonnaya", "Nzie"),
+    family = "Ezichi"
+  ),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/sunnystats3n/clinSurvTools"
+)

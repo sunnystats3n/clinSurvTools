@@ -52,6 +52,26 @@ See `vignette("clinSurvTools")` for a full worked example.
 
 `rmst_single()` and `rmst_diff()` are not just "trust the formula" — the test suite (`tests/testthat/test-rmst.R`) checks the RMST point estimate, standard error, confidence interval, and between-group difference/ratio against `survRM2::rmst2()` on `survival::colon`, matching to 6 decimal places. `cox_table()` is checked against a manual extraction from `summary.coxph()`, and `risk_table()`/`landmark_survfit()` against hand-computed counts on small constructed examples. The full suite (55 tests) runs under continuous integration on macOS, Windows, and Ubuntu, across R release/devel/oldrel.
 
+## Citation
+
+If you use clinSurvTools in your research, please cite the software version used:
+
+```r
+citation("clinSurvTools")
+```
+
+```
+Ezichi ON (2026). clinSurvTools: Reporting Tools for Survival and Clinical
+Outcomes Analysis. R package version 0.1.0,
+<https://github.com/sunnystats3n/clinSurvTools>.
+```
+
+A machine-readable [`CITATION.cff`](CITATION.cff) is also provided, which GitHub surfaces under **Cite this repository** in the sidebar.
+
+## Feedback and research collaboration
+
+Independent evaluations, reproducible examples, methodological feedback, and research collaborations are welcome. Please report issues via the [GitHub issue tracker](https://github.com/sunnystats3n/clinSurvTools/issues).
+
 ## License
 
 MIT — see `LICENSE`.
