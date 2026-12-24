@@ -50,7 +50,7 @@ See `vignette("clinSurvTools")` for a full worked example.
 
 ## Validation
 
-`rmst_single()` and `rmst_diff()` are not just "trust the formula" — the test suite (`tests/testthat/test-rmst.R`) checks the RMST point estimate, standard error, confidence interval, and between-group difference/ratio against `survRM2::rmst2()` on `survival::colon`, matching to 6 decimal places. `cox_table()` is checked against a manual extraction from `summary.coxph()`, and `risk_table()`/`landmark_survfit()` against hand-computed counts on small constructed examples. The full suite (55 tests) runs under continuous integration on macOS, Windows, and Ubuntu, across R release/devel/oldrel.
+`rmst_single()` and `rmst_diff()` are not just "trust the formula" — the test suite (`tests/testthat/test-rmst.R`) checks the RMST point estimate, standard error, confidence interval, and between-group difference/ratio against `survRM2::rmst2()` on `survival::colon`, matching to 6 decimal places. `cox_table()` is checked against a manual extraction from `summary.coxph()`, and `risk_table()`/`landmark_survfit()` against hand-computed counts on small constructed examples. The full suite (55 tests) runs under continuous integration on Windows (R release) and Ubuntu (R devel, release, and oldrel-1); macOS is intentionally excluded from the CI matrix due to recurring GitHub Actions runner-availability issues, not a known compatibility problem — see `.github/workflows/R-CMD-check.yaml` for the documented reasoning.
 
 ## Citation
 
