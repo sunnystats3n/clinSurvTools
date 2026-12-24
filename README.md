@@ -1,6 +1,6 @@
 # clinSurvTools
 
-[![R-CMD-check](https://github.com/sunnystats3n/clinSurvTools/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sunnystats3n/clinSurvTools/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/sunnystats3n/clinSurvTools/actions/workflows/R-CMD-check.yaml/badge.svg)] (https://github.com/sunnystats3n/clinSurvTools/actions/workflows/R-CMD-check.yaml)
 
 Reporting-oriented tools for time-to-event analysis in **clinical and health-outcomes studies**, built on top of the [`survival`](https://CRAN.R-project.org/package=survival) package.
 
