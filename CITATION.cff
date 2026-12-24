@@ -5,6 +5,8 @@ title: "clinSurvTools: Reporting Tools for Survival and Clinical Outcomes Analys
 authors:
   - family-names: Ezichi
     given-names: "Ogbonnaya Nzie"
+    orcid: "https://orcid.org/0000-0002-5068-4004"
+    affiliation: "Université du Québec à Montréal (UQAM), Département de mathématiques"
 version: "0.1.0"
 doi: "10.5281/zenodo.25582560"
 date-released: "2026-12-23"

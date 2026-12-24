@@ -3,7 +3,8 @@ Type: Package
 Title: Reporting Tools for Survival and Clinical Outcomes Analysis
 Version: 0.1.0
 Authors@R: person(given = "Ogbonnaya Nzie", family = "Ezichi",
-    role = c("aut", "cre"), email = "sunnystats3n@gmail.com")
+    role = c("aut", "cre"), email = "sunnystats3n@gmail.com",
+    comment = c(ORCID = "0000-0002-5068-4004"))
 Description: Reporting-oriented tools for time-to-event analysis in
     clinical and health-outcomes studies, built on top of the 'survival'
     package. Provides restricted mean survival time ('RMST') estimation and
